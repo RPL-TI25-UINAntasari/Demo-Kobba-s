@@ -1,0 +1,78 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOBBA’S · Kalkulator Banih</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;background:#fafbf6;color:#193d25}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}[hidden]{display:none!important}
+.x{padding-inline:max(20px,calc((100% - 1280px)/2))}
+nav{position:sticky;top:0;z-index:5;background:#193d25;color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-height:96px;padding-block:16px}
+nav b{font-size:32px}nav sup{font-size:15px;color:#398c2d;font-weight:500}
+nav a{display:inline-block;background:#fff;color:#226212;padding:16px 24px;border-radius:99px;font:600 14px/1.5 Inter,sans-serif;margin-left:8px}nav a.on{background:#ffffff4d;color:#fff}
+.hero{position:relative;height:302px;background:#e9ebe2 url(assets/hero.png) center/cover;padding-top:48px}
+.hero small,.k{font-size:11px;font-weight:600;letter-spacing:1.6px}.hero h1{font-size:38px;line-height:46px;letter-spacing:-1.1px;margin:14px 0}.hero p{color:#546955;line-height:25px;max-width:440px}
+.logo{position:absolute;right:max(80px,calc((100% - 1280px)/2 + 88px));top:24px;width:261px;height:261px;border-radius:24px;background:linear-gradient(#c4e5a2,#fff0)}.logo img{position:absolute;left:15px;top:14px;width:232px;height:232px;border-radius:24px;box-shadow:0 16px 40px #193d2524}
+.rule{position:absolute;left:max(20px,calc((100% - 1280px)/2));width:min(1280px,100% - 40px);bottom:-6px}
+.band{height:63px;background:linear-gradient(90deg,#ede9e0cc,#fff9f9cc,#193d25cc)}
+.calc{padding-block:46px 120px;background:#fff}.calc>p{color:#58685a;font-size:18px;margin:10px 0 16px}
+.unit{display:inline-flex;gap:4px;background:#e8eee5;padding:4px;border-radius:30px;margin-bottom:24px}.unit button{width:134px;height:52px;border-radius:26px;font-weight:600;font-size:18px}.unit .on{background:#193d25;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr) 1.15fr;gap:20px}
+.card{height:228px;border:1px solid #d8e1d4;border-radius:16px;padding:21px 23px}.card .k{color:#58685a;letter-spacing:0}.card h2{font-size:18px;margin:14px 0 16px;font-weight:600}
+.num{width:100%;height:64px;background:#f8faf5;border:1px solid #d8e1d4;border-radius:8px;padding:0 15px;text-align:left;font-size:24px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.res{background:#193d25;color:#fff}.res .k{color:#c4e5a2}.res h2{font-weight:500}.res strong{display:block;font-size:28px;font-weight:600;margin-top:20px;overflow-wrap:anywhere}
+.dots{display:flex;gap:8px;margin:26px 0 20px}.dots img{animation:d .8s ease-in-out infinite}.dots img:nth-child(2){animation-delay:-.6s}.dots img:nth-child(3){animation-delay:-.4s}@keyframes d{0%,100%{opacity:1}25%,75%{opacity:.35}}.res em{font:500 13px Inter,sans-serif;color:#c4e5a2}
+.pill{background:#193d25;color:#fff;border-radius:35px;height:68px;padding:0 40px;font-weight:600;font-size:19.5px;margin-top:29px}.save{display:block;margin:0 0 0 auto}
+.page{padding-block:34px 40px;background:#f8faf5;min-height:720px}.page h1{font-weight:500;font-size:clamp(30px,4vw,50px);margin:8px 0}.page>p{color:#58685a;font-size:18px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:28px 0 18px;font-weight:600;font-size:15px}.sort{background:#fff;border:1px solid #d7e0d4;border-radius:24px;height:48px;width:286px;display:flex;align-items:center;gap:14px;padding:0 17px;font-size:14px;font-weight:500}
+.row{display:grid;grid-template-columns:260px 1fr 240px 76px;gap:12px;align-items:center;background:#fff;border:1px solid #d7e0d4;border-radius:16px;min-height:96px;padding:14px 23px;margin-bottom:12px;font-size:15px}.row small{display:block;color:#58685a;font-size:11px;margin-bottom:6px}.row .t{font-size:23px;font-weight:600}.det{height:44px;width:76px;border-radius:22px;background:#eaf2e2;font-size:13px;font-weight:600}.tag{background:#eaf2e2;border-radius:12px;padding:3px 9px;font-size:11px;margin-left:16px}
+.tbl{overflow-x:auto;border:1px solid #d7e2cf;border-radius:20px;margin-top:24px}table{width:100%;min-width:900px;border-collapse:collapse;text-align:right}th{background:#193d25;color:#eaf2e2;font-size:12px;height:64px}td{height:92px;border-bottom:1px solid #d7e2cf;font-size:14px;color:#52664f}th,td{padding:0 16px}tbody tr:nth-child(even){background:#eff5e8}.l{text-align:left}td b{display:block;font-size:19px;color:#193d25}td.g b{color:#32752b}
+footer{background:#193d25;color:#d4e1ce;padding-block:52px;font-size:13px}.cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;line-height:2.5}.cols b{color:#fff;display:block}.cols .big{font-size:36px}footer>p{border-top:1px solid #395b40;margin-top:40px;padding-top:24px;font-size:12px}
+dialog{border:1px solid #d6e0d1;border-radius:24px;padding:23px;width:min(440px,100% - 24px);margin:auto;color:#193d25}dialog::backdrop{background:#0006}dialog output{display:block;background:#f8faf5;border-radius:12px;font-size:32px;font-weight:500;padding:18px 16px;margin:12px 0;min-height:76px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.keys button{background:#f8faf5;border-radius:12px;height:64px;font-size:26px;font-weight:600}.keys .s{height:56px;font-size:17px;margin-top:12px}.keys .ok{grid-column:span 2;background:#193d25;color:#fff}dialog small{font-size:12px;font-weight:500}
+.toast{position:fixed;z-index:9;top:112px;right:12px;width:min(424px,100% - 24px);background:#fff;border:1px solid #e8cc96;border-radius:16px;box-shadow:0 8px 24px #0a211229;padding:19px;display:flex;gap:16px;animation:in .25s ease-out}@keyframes in{from{transform:translateY(-30px);opacity:0}}
+.toast i{flex:none;width:40px;height:40px;border-radius:50%;background:#fff0cc;color:#8c4d06;font:600 24px/40px Inter;text-align:center}.toast div{flex:1}.toast b{color:#4a381a;font-size:18px}.toast p{color:#536957;font-size:14px;line-height:20px;margin-top:4px}.toast.good{border-color:#d1decf}.good i{background:#e5f2e0;color:#193d25}.good b{color:#193d25}.toast button{font-size:24px;align-self:start;color:#536957}
+@media(max-width:1000px){.grid,.cols{grid-template-columns:1fr 1fr}.logo{display:none}.row{grid-template-columns:1fr}}@media(max-width:600px){.grid,.cols{grid-template-columns:1fr}.hero{height:auto;padding-bottom:32px}}
+</style></head><body>
+<nav class="x"><b>KOBBA’S<sup>®</sup></b><div><a href="#hitung">Hitung</a><a href="#harga">Harga</a><a href="#riwayat">Riwayat</a></div></nav>
+<main id="hitung">
+<header class="hero x"><small>KOBBA’S · KALKULATOR BANIH</small><h1>Hitung banih lebih mudah.<br>Rencanakan hasil lebih pasti.</h1><p>Dari karung ke rupiah, hitung estimasi nilai banih Anda dengan praktis. Pilih satuan, masukkan jumlah, dan lihat hasilnya.</p><div class="logo"><img src="assets/logo.png" alt="Logo SK"></div><img class="rule" src="assets/divider.svg" alt=""></header><div class="band"></div>
+<section class="calc x"><b class="k">KALKULATOR BANIH KE IDR</b><p id="hint"></p><div class="unit"><button data-u="Balek">Balek</button><button data-u="Kg">Kg</button></div>
+<div class="grid" id="grid"></div><button class="pill" id="go">Hitung banih ke IDR</button><button class="pill save" id="save">Simpan riwayat</button></section></main>
+<main id="riwayat" class="page x"><b class="k">RIWAYAT PERHITUNGAN</b><h1>Semua hitungan, tersimpan rapi.</h1><p>Lihat kembali rincian dan hasil perhitungan Anda, dari yang terbaru hingga terlama.</p><div class="bar"><span id="count"></span><button class="sort" id="sort"><img src="assets/sliders.svg" alt=""><span>Terbaru ke terlama</span></button></div><div id="list"></div></main>
+<main id="harga" class="page x"><b class="k">DAFTAR HARGA</b><h1>Harga gabah, dalam satu tabel.</h1><p>Jan–Nov 2026 · Data simulasi, bukan real-time</p><div class="tbl"><table><thead><tr><th class="l">TANGGAL</th><th class="l">JENIS GABAH</th><th>HARGA / BALEK</th><th>HARGA / KG</th><th>RENTANG / BALEK</th><th>RENTANG / KG</th></tr></thead><tbody id="prices"></tbody></table></div></main>
+<footer class="x" id="full"><div class="cols"><div><b class="big">KOBBA’S®</b>Perencanaan biaya yang transparan untuk hasil yang maksimal.</div><div><b>Jelajahi</b>Layanan kami<br>Hitung<br>Riwayat</div><div><b>Layanan</b>Menghitung<br>Harga<br>Riwayat</div><div><b>Mari terhubung</b>Kolaborasi ↗<br>Senin–Sabtu · 08.00–17.00</div></div><p>© 2026 KOBBA’S Menghitung Bersama.</p></footer>
+<footer class="x" id="mini" style="padding-block:31px;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center"><b style="font-size:22px">KOBBA’S</b><span style="font-size:12px">© 2026 KOBBA’S · Informasi harga gabah.</span></footer>
+<dialog id="pad"><h2 id="pt"></h2><small>Masukkan angka melalui tombol di bawah.</small><output id="out"></output><small>Maks. 9 digit bulat · 3 desimal dengan koma</small><div class="keys" id="keys"></div><small>Selesai menyimpan angka. Batal menutup tanpa perubahan.</small></dialog>
+<div class="toast" id="toast" role="alert" hidden><i></i><div><b></b><p></p></div><button aria-label="Tutup notifikasi" onclick="toast.hidden=true">×</button></div>
+<script>
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('id-ID',{maximumFractionDigits:3}),num=s=>Number(s.replace(',','.'));
+let unit='Balek',v=['10','3','125000'],total=3750000,busy=0,edit=0,draft='',newest=true;
+let hist=[['2026-11-17T10:24',10,8,25000],['2026-11-16T15:42',6,8,25000],['2026-11-14T09:18',5,8,22500],['2026-11-12T14:06',10,6,25000]].map(([d,a,b,c])=>({d,a,b,c,u:'Balek'}));
+try{hist=JSON.parse(localStorage.kobbas)||hist}catch{}
+const labels=()=>['Karung',unit+' per Karung','Harga per '+unit];
+function draw(){
+$('#hint').textContent=unit=='Kg'?'Masukkan Jumlah Kg, Kg per Karungnya dan Harga per Kgnya':'Masukkan Jumlah Karung, Balek per Karungnya dan Harga per Baleknya';
+document.querySelectorAll('[data-u]').forEach(b=>b.classList.toggle('on',b.dataset.u==unit));
+$('#grid').innerHTML=labels().map((l,i)=>`<div class="card"><span class="k">0${i+1} / INPUT</span><h2>${l}</h2><button class="num" data-i="${i}"><span>${v[i]&&fmt(num(v[i]))}</span>${i==2?'<small>Rp</small>':''}</button></div>`).join('')+`<div class="card res" aria-live="polite"><span class="k">HASIL PERHITUNGAN</span><h2>Hasil Perhitungan</h2>${busy?'<div class="dots">'+[1,2,3].map(n=>`<img src="assets/dot${n}.svg" alt="">`).join('')+'</div><em>Sedang menghitung estimasi…</em>':`<strong>${total==null?'—':'Rp '+fmt(total)}</strong>`}</div>`}
+function note(t,p,good){const e=$('#toast');e.hidden=false;e.className='toast'+(good?' good':'');e.querySelector('i').textContent=good?'✓':'!';e.querySelector('b').textContent=t;e.querySelector('p').textContent=p}
+function valid(saving){
+if(v.includes(''))return note('Input belum lengkap','Lengkapi semua kolom input sebelum menghitung.');
+if(v.some(x=>!(num(x)>0)))return saving?note('Input tidak boleh nol','Masukkan angka lebih dari 0 untuk melanjutkan.'):note('Input di bawah minimum','Masukkan nilai yang memenuhi batas minimum untuk melanjutkan.');
+return true}
+const product=()=>v.map(num).reduce((a,b)=>a*b);
+$('#go').onclick=()=>{if(!valid())return;clearTimeout(busy);busy=setTimeout(()=>{busy=0;total=product();draw()},1600);draw()};
+$('#save').onclick=()=>{if(!valid(true))return;const[a,b,c]=v.map(num);hist.unshift({d:new Date().toISOString(),a,b,c,u:unit});try{localStorage.kobbas=JSON.stringify(hist)}catch{}total=product();draw();list();note('Tersimpan','Hasil perhitungan berhasil disimpan ke riwayat.',true)};
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{unit=b.dataset.u;draw()});
+$('#grid').onclick=e=>{const b=e.target.closest('.num');if(!b)return;edit=+b.dataset.i;draft=v[edit];$('#pt').textContent=edit?labels()[edit]:'Jumlah Karung';$('#out').textContent=draft;$('#pad').showModal()};
+$('#keys').innerHTML=['1','2','3','4','5','6','7','8','9',',','0','Hapus','Batal','Selesai'].map((k,i)=>`<button class="${i>11?'s':''} ${k=='Selesai'?'ok':''}">${k}</button>`).join('');
+$('#keys').onclick=e=>{const k=e.target.closest('button')?.textContent;if(!k)return;
+if(k=='Batal')return $('#pad').close();
+if(k=='Selesai'){if(draft.replace(',','')!==''||!draft){v[edit]=draft.replace(/,$/,'');total=null;clearTimeout(busy);busy=0;draw()}return $('#pad').close()}
+const next=k=='Hapus'?draft.slice(0,-1):(draft=='0'&&k!=','?k:(!draft&&k==','?'0,':draft+k));
+if(/^(\d{0,9}|\d{1,9},\d{0,3})$/.test(next))draft=next;$('#out').textContent=draft};
+function list(){$('#count').textContent=hist.length+' perhitungan tersimpan';
+const rows=hist.map((h,i)=>{const d=new Date(h.d),u=h.u.toLowerCase();return`<div class="row"><div><b>${d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</b>${i?'':'<span class="tag">Terbaru</span>'}<small>${d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</small></div><div><small>RINCIAN PERHITUNGAN</small>${fmt(h.a)} karung × ${fmt(h.b)} ${u} / karung × Rp ${fmt(h.c)} / ${u}</div><div><small>TOTAL BIAYA</small><span class="t">Rp ${fmt(h.a*h.b*h.c)}</span></div><button class="det">Detail ↗</button></div>`});
+$('#list').innerHTML=(newest?rows:rows.reverse()).join('')}
+$('#sort').onclick=()=>{newest=!newest;$('#sort span').textContent=newest?'Terbaru ke terlama':'Terlama ke terbaru';list()};
+$('#prices').innerHTML=[['25 November',130,100],['22 Oktober',138,106],['15 September',126,98],['19 Agustus',134,108],['08 Juli',128,100],['16 Juni',132,104],['21 Mei',124,96],['09 April',126,102],['18 Maret',116,92],['11 Februari',122,98],['14 Januari',118,94]].flatMap(([d,k,b])=>[['kering',k],['basah',b]].map(([t,p])=>`<tr><td class="l">${d} 2026</td><td class="l"><b>Gabah padi ${t}</b>1 balek = 20 kg</td><td><b>Rp${fmt(p*1000)}/balek</b></td><td class="g"><b>Rp${fmt(p*50)}/kg</b></td><td>Rp90.000–140.000/balek</td><td>Rp4.500–7.000/kg</td></tr>`)).join('');
+function route(){const p=['harga','riwayat'].includes(location.hash.slice(1))?location.hash.slice(1):'hitung';document.querySelectorAll('main').forEach(m=>m.hidden=m.id!=p);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+p));$('#full').hidden=p=='harga';$('#mini').style.display=p=='harga'?'flex':'none';$('#toast').hidden=true;scrollTo(0,0)}
+onhashchange=route;draw();list();route();
+</script></body></html>
